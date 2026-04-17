@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>by.imaniii | Beauty & Makeup Booking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1 class="logo">by.imaniii</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="/booking" class="nav-cta">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-slider">
+            <div class="slide">
+                <img src="{{ url_for('static', filename='img/img1.jpg') }}" alt="Slide 1">
+            </div>
+            <div class="slide">
+                <img src="{{ url_for('static', filename='img/img2.jpg') }}" alt="Slide 2">
+            </div>
+            <div class="slide">
+                <img src="{{ url_for('static', filename='img/img3.png') }}" alt="Slide 3">
+            </div>
+        </div>
+        <div class="hero-content">
+            <h2 class="hero-title">Elevate Your Beauty</h2>
+            <p class="hero-subtitle">Professional makeup artistry for every occasion</p>
+            <a href="/booking" class="btn btn-primary">Reserve Your Appointment</a>
+        </div>
+        <div class="hero-overlay"></div>
+    </section>
+
+    <script>
+        // JavaScript for Hero Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slider .slide');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.style.display = i === index ? 'block' : 'none';
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        // Initialize slider
+        showSlide(currentSlide);
+        setInterval(nextSlide, 3000); // Change slide every 3 seconds
+    </script>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            
+            <div class="services-grid">
+                <!-- Service Card 1 -->
+                <div class="service-card">
+                    <div class="service-icon">✨</div>
+                    <h3 class="service-name">Soft Glam Makeup</h3>
+                    <p class="service-description">
+                        Enhance your natural beauty with our signature soft glam look. Perfect for dates, 
+                        casual events, and everyday elegance.
+                    </p>
+                    <div class="service-details">
+                        <p class="service-duration">⏱️ Duration: 1-1.5 hours</p>
+                        <p class="service-price">💫 Premium Quality</p>
+                    </div>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="service-card">
+                    <div class="service-icon">👰</div>
+                    <h3 class="service-name">Bridal Makeup</h3>
+                    <p class="service-description">
+                        Make your special day unforgettable with our exquisite bridal makeup. 
+                        Precision, elegance, and timeless beauty combined.
+                    </p>
+                    <div class="service-details">
+                        <p class="service-duration">⏱️ Duration: 1.5-2 hours</p>
+                        <p class="service-price">💎 Luxury Finish</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-us">
+        <div class="container">
+            <h2 class="section-title">Why Choose by.imaniii?</h2>
+            
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">🎨</div>
+                    <h4>Expert Artistry</h4>
+                    <p>Professional makeup artist with years of experience</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🛡️</div>
+                    <h4>Premium Products</h4>
+                    <p>Using high-quality, long-lasting makeup brands</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🏠</div>
+                    <h4>Flexible Service</h4>
+                    <p>Home service or studio appointments available</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <h4>Quick Booking</h4>
+                    <p>Easy online booking with instant confirmation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Book Your Appointment?</h2>
+            <p>Secure your spot for a professional beauty transformation</p>
+            <a href="/booking" class="btn btn-secondary">Book Appointment Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy;2026 by.imaniii | Professional Makeup Artistry | All rights reserved</p>
+            <div class="footer-links">
+                <span>📧 Contact: fatimamarshal94@gmail.com</span>
+                <span>📱 Phone: +234 813-852-6796</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Flash Messages Container -->
+    <div id="flashContainer"></div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

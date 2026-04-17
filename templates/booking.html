@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Appointment | by.imaniii</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1 class="logo">by.imaniii</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/#services" class="nav-link">Services</a></li>
+                <li><a href="/booking" class="nav-link active">Book</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Booking Section -->
+    <section class="booking-section">
+        <div class="container">
+            <div class="booking-wrapper">
+                <!-- Form Column -->
+                <div class="booking-form-col">
+                    <h2 class="booking-title">Book Your Appointment</h2>
+                    <p class="booking-subtitle">Fill in your details to secure your slot</p>
+
+                    <form id="bookingForm" method="POST" action="/submit-booking" enctype="multipart/form-data" class="booking-form">
+                        
+                        <!-- Service Selection -->
+                        <div class="form-group">
+                            <label for="service" class="form-label">Select Service *</label>
+                            <div class="service-selector">
+                                <input type="radio" id="softGlam" name="service" value="soft_glam" required>
+                                <label for="softGlam" class="service-option">
+                                    <span class="service-icon">✨</span>
+                                    <span class="service-text">Soft Glam Makeup</span>
+                                </label>
+
+                                <input type="radio" id="bridal" name="service" value="bridal" required>
+                                <label for="bridal" class="service-option">
+                                    <span class="service-icon">👰</span>
+                                    <span class="service-text">Bridal Makeup</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Booking Date -->
+                        <div class="form-group">
+                            <label for="date" class="form-label">Preferred Date *</label>
+                            <input type="date" id="date" name="date" class="form-input" required>
+                            <small class="form-help">Select a date that works for you</small>
+                        </div>
+
+                        <!-- Booking Time -->
+                        <div class="form-group">
+                            <label for="time" class="form-label">Preferred Time *</label>
+                            <select id="time" name="time" class="form-input" required>
+                                <option value="">-- Select Time Slot --</option>
+                                <option value="9:00 AM">9:00 AM</option>
+                                <option value="12:00 PM">12:00 PM</option>
+                                <option value="3:00 PM">3:00 PM</option>
+                                <option value="6:00 PM">6:00 PM</option>
+                            </select>
+                        </div>
+
+                        <!-- Location Selection -->
+                        <div class="form-group">
+                            <label class="form-label">Service Location *</label>
+                            <div class="location-selector">
+                                <input type="radio" id="homeService" name="location" value="home" required onchange="toggleAddress()">
+                                <label for="homeService" class="location-option">
+                                    <span class="location-icon">🏠</span>
+                                    <span class="location-text">Home Service</span>
+                                </label>
+
+                                <input type="radio" id="studioService" name="location" value="studio" required onchange="toggleAddress()">
+                                <label for="studioService" class="location-option">
+                                    <span class="location-icon">🎨</span>
+                                    <span class="location-text">Studio Appointment</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Address (Conditional) -->
+                        <div class="form-group hidden" id="addressGroup">
+                            <label for="address" class="form-label">Your Address *</label>
+                            <textarea id="address" name="address" class="form-input form-textarea" 
+                                      placeholder="Enter your home address"></textarea>
+                            <small class="form-help">Please provide detailed address for accurate service</small>
+                        </div>
+
+                        <!-- Customer Details -->
+                        <div class="form-divider"></div>
+
+                        <div class="form-group">
+                            <label for="name" class="form-label">Full Name *</label>
+                            <input type="text" id="name" name="name" class="form-input" required placeholder="Your full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" class="form-input" required placeholder="080 xxxx xxxx or +234...">
+                            <small class="form-help">We'll use this to confirm your booking</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email (Optional)</label>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="your.email@example.com">
+                        </div>
+
+                        <!-- Payment Method -->
+                        <div class="form-divider"></div>
+
+                        <div class="form-group">
+                            <label class="form-label">Payment Method *</label>
+                            <div class="payment-selector">
+                                <input type="radio" id="bankTransfer" name="payment_method" value="bank_transfer" required onchange="togglePaymentProof()">
+                                <label for="bankTransfer" class="payment-option">
+                                    <span class="payment-icon">🏦</span>
+                                    <span class="payment-text">Bank Transfer</span>
+                                </label>
+
+                                <input type="radio" id="cash" name="payment_method" value="cash" required onchange="togglePaymentProof()">
+                                <label for="cash" class="payment-option">
+                                    <span class="payment-icon">💵</span>
+                                    <span class="payment-text">Cash on Arrival</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Bank Details (Conditional) -->
+                        <div class="form-group hidden" id="bankDetailsGroup">
+                            <div class="bank-details-box">
+                                <h4>Bank Transfer Details</h4>
+                                <div class="detail-row">
+                                    <span class="detail-label">Bank Name:</span>
+                                    <span class="detail-value">Guaranty Trust Bank (GTB)</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Account Name:</span>
+                                    <span class="detail-value">by.imaniii</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Account Number:</span>
+                                    <span class="detail-value">0000000000</span>
+                                </div>
+                                <p class="bank-note">⚠️ Please transfer the agreed amount and upload your proof below</p>
+                            </div>
+
+                            <label for="paymentProof" class="form-label">Upload Payment Proof *</label>
+                            <div class="file-upload-wrapper">
+                                <input type="file" id="paymentProof" name="payment_proof" class="file-input" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                                <label for="paymentProof" class="file-upload-label">
+                                    <span class="upload-icon">📄</span>
+                                    <span class="upload-text">Click to upload proof (PDF, JPG, PNG, DOC, DOCX)</span>
+                                </label>
+                                <small class="form-help">Max file size: 16MB</small>
+                            </div>
+                        </div>
+
+                        <!-- Cash Message (Conditional) -->
+                        <div class="form-group hidden" id="cashMessageGroup">
+                            <div class="cash-message">
+                                <p>💵 <strong>Payment at Arrival</strong></p>
+                                <p>You will pay in cash when the service is completed. Please confirm your appointment.</p>
+                            </div>
+                        </div>
+
+                        <!-- Terms Agreement -->
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            <label for="terms" class="checkbox-label">I agree to the booking terms and conditions</label>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-primary btn-block btn-lg">Confirm Booking</button>
+                        <a href="/" class="btn btn-outline btn-block">Cancel</a>
+                    </form>
+                </div>
+
+                <!-- Booking Summary Column -->
+                <div class="booking-summary-col">
+                    <div class="booking-summary">
+                        <h3 class="summary-title">Booking Summary</h3>
+                        
+                        <div class="summary-item">
+                            <span class="summary-label">Service:</span>
+                            <span class="summary-value" id="summaryService">-</span>
+                        </div>
+
+                        <div class="summary-item">
+                            <span class="summary-label">Date:</span>
+                            <span class="summary-value" id="summaryDate">-</span>
+                        </div>
+
+                        <div class="summary-item">
+                            <span class="summary-label">Time:</span>
+                            <span class="summary-value" id="summaryTime">-</span>
+                        </div>
+
+                        <div class="summary-item">
+                            <span class="summary-label">Location:</span>
+                            <span class="summary-value" id="summaryLocation">-</span>
+                        </div>
+
+                        <div class="summary-divider"></div>
+
+                        <div class="booking-info">
+                            <h4>📋 Important Information</h4>
+                            <ul class="info-list">
+                                <li>✓ Booking confirmation via SMS & email</li>
+                                <li>✓ Professional makeup application</li>
+                                <li>✓ High-quality, long-lasting products</li>
+                                <li>✓ Flexible rescheduling options</li>
+                                <li>✓ 24/7 customer support</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy;2026 by.imaniii | Professional Makeup Artistry | All rights reserved</p>
+            <div class="footer-links">
+                <span>📧 Contact: fatimamarshal94@gmail.com</span>
+                <span>📱 Phone: +234 813-852-6796</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Flash Messages Container -->
+    <div id="flashContainer"></div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

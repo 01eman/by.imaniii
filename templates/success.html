@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed | by.imaniii</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1 class="logo">by.imaniii</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/#services" class="nav-link">Services</a></li>
+                <li><a href="/booking" class="nav-link">Book</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Success Section -->
+    <section class="success-section">
+        <div class="container">
+            <div class="success-card">
+                <!-- Success Animation -->
+                <div class="success-animation">
+                    <div class="checkmark-circle">
+                        <svg class="checkmark" viewBox="0 0 52 52">
+                            <circle class="checkmark-circle-bg" cx="26" cy="26" r="25"/>
+                            <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Success Message -->
+                <h1 class="success-title">Booking Confirmed! 🎉</h1>
+                <p class="success-subtitle">Thank you for choosing by.imaniii. Your appointment has been successfully booked.</p>
+
+                <!-- Booking Details -->
+                <div class="booking-details">
+                    <h3 class="details-title">Your Appointment Details</h3>
+                    
+                    <div class="details-grid">
+                        <div class="detail-card">
+                            <span class="detail-icon">📋</span>
+                            <div class="detail-content">
+                                <p class="detail-label">Confirmation ID</p>
+                                <p class="detail-value">#{{ booking.booking_id }}</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <span class="detail-icon">👤</span>
+                            <div class="detail-content">
+                                <p class="detail-label">Name</p>
+                                <p class="detail-value">{{ booking.name }}</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <span class="detail-icon">✨</span>
+                            <div class="detail-content">
+                                <p class="detail-label">Service</p>
+                                <p class="detail-value">
+                                    {% if booking.service == 'soft_glam' %}
+                                        Soft Glam Makeup
+                                    {% elif booking.service == 'bridal' %}
+                                        Bridal Makeup
+                                    {% else %}
+                                        {{ booking.service }}
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <span class="detail-icon">📅</span>
+                            <div class="detail-content">
+                                <p class="detail-label">Date</p>
+                                <p class="detail-value">{{ booking.date }}</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <span class="detail-icon">⏰</span>
+                            <div class="detail-content">
+                                <p class="detail-label">Time</p>
+                                <p class="detail-value">{{ booking.time }}</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <span class="detail-icon">📍</span>
+                            <div class="detail-content">
+                                <p class="detail-label">Location</p>
+                                <p class="detail-value">Pending</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- What Happens Next -->
+                <div class="next-steps">
+                    <h3 class="steps-title">What Happens Next?</h3>
+                    
+                    <div class="steps-container">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Confirmation Received</h4>
+                                <p>You'll receive an SMS and email confirmation shortly with all the details.</p>
+                            </div>
+                        </div>
+
+                        <div class="step-line"></div>
+
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Reminder Notification</h4>
+                                <p>We'll send you a reminder 24 hours before your appointment.</p>
+                            </div>
+                        </div>
+
+                        <div class="step-line"></div>
+
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Service Starts</h4>
+                                <p>Get ready for a professional makeup transformation with premium products.</p>
+                            </div>
+                        </div>
+
+                        <div class="step-line"></div>
+
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>Enjoy the Experience</h4>
+                                <p>Leave feeling beautiful and confident. We'd love your feedback!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Important Information -->
+                <div class="important-info">
+                    <h3 class="info-title">Important Information</h3>
+                    
+                    <div class="info-boxes">
+                        <div class="info-box">
+                            <h4>📞 Need to Reschedule?</h4>
+                            <p>Contact us at least 24 hours before your appointment for rescheduling.</p>
+                            <p class="contact-info">Call/WhatsApp: +234 813-852-6796</p>
+                        </div>
+
+                        <div class="info-box">
+                            <h4>💳 Payment Reminder</h4>
+                            <p>If you chose bank transfer, please ensure payment is made before your appointment date.</p>
+                            <p class="contact-info">For payment issues: fatimamarshal94@gmail.com</p>
+                        </div>
+
+                        <div class="info-box">
+                            <h4>✨ Preparation Tips</h4>
+                            <ul class="tips-list">
+                                <li>Get a good night's sleep before your appointment</li>
+                                <li>Arrive on time (15 minutes early is preferred)</li>
+                                <li>Bring reference photos if you have a specific look in mind</li>
+                                <li>Avoid applying heavy makeup beforehand</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Call to Actions -->
+                <div class="success-actions">
+                    <a href="/" class="btn btn-primary">Back to Home</a>
+                    <a href="/booking" class="btn btn-outline">Make Another Booking</a>
+                </div>
+
+                <!-- Share Section -->
+                <div class="share-section">
+                    <p class="share-text">Love by.imaniii? Share your experience or tag us on social media! 📸</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">Instagram</a>
+                        <a href="#" class="social-link">Facebook</a>
+                        <a href="#" class="social-link">TikTok</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy;2026 by.imaniii | Professional Makeup Artistry | All rights reserved</p>
+            <div class="footer-links">
+                <span>📧 Contact: fatimamarshal94@gmail.com</span>
+                <span>📱 Phone: +234 813-852-6796</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
