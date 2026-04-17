@@ -13,6 +13,8 @@ A modern, responsive booking website for a professional beauty brand with elegan
 📱 **Service Management**
 - Soft Glam Makeup
 - Bridal Makeup
+- Party Glam Makeup
+- Natural Glow
 - Easy service selection with visual cards
 
 📅 **Booking System**
