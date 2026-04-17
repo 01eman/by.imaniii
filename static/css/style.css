@@ -659,6 +659,31 @@ section {
     color: var(--accent-gold);
 }
 
+/* WhatsApp Notification */
+.whatsapp-notification {
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: var(--shadow-light);
+}
+
+.whatsapp-notification p {
+    margin: 0.5rem 0;
+}
+
+.whatsapp-number {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin: 1rem 0 !important;
+}
+
+.whatsapp-note {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
 /* ============================================
    CHECKBOX
    ============================================ */
