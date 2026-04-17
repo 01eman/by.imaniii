@@ -55,9 +55,9 @@ BY.IMANIII WEBSITE/
 ├── static/
 │   ├── css/
 │   │   └── style.css              # All styling
-│   ├── js/
-│   │   └── script.js              # Frontend logic
-│   └── uploads/                   # Payment proof storage
+│   └── js/
+│       └── script.js              # Frontend logic
+│                  
 └── README.md                       # This file
 ```
 
